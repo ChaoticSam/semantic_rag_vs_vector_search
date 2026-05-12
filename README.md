@@ -73,6 +73,8 @@ Before embedding, `QueryExpander` passes the query through a `MockGenerativeMode
 
 This pipeline uses **cosine similarity** for all vector comparisons, implemented via inner product on L2-normalised vectors (`faiss.IndexFlatIP`).
 
+Cosine similarity was selected because semantic embedding models primarily encode meaning through vector orientation rather than vector magnitude. In semantic retrieval systems, two embeddings representing similar concepts may have different magnitudes but still point in similar directions within vector space. Cosine similarity captures this directional relationship effectively, making it more suitable for semantic search and Retrieval-Augmented Generation pipelines compared to Euclidean distance, which is sensitive to vector magnitude differences.
+
 | Property | Cosine Similarity | Euclidean Distance |
 |---|---|---|
 | Measures | Angular distance (direction) | Absolute spatial distance (magnitude + direction) |
